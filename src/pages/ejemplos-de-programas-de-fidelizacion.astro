@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cabeza from '../components/Cabeza.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/ejemplos-de-programas-de-fidelizacion/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Ejemplos de programas', path }];
+const ejemplos = [
+  {
+    t: 'Cafetería de barrio', tipo: 'Por visitas',
+    gana: 'Una marca por cada bebida comprada, sin importar el tamaño.',
+    canjea: 'Al llegar a 10 marcas, una bebida de la carta sin costo, en esa misma visita o en la siguiente.',
+    comunica: 'Quien cobra pregunta «¿tienes tu tarjeta?» en cada compra; un cartel pequeño junto a la caja.',
+    copia: 'Todo. Es el modelo más fácil de repetir: una regla de una frase y un premio que cuesta poco a precio de costo.',
+    floja: 'Con tarjeta de papel, el cliente que la deja en casa no suma, y muchas tarjetas quedan a medias.',
+  },
+  {
+    t: 'Panadería con pedidos grandes', tipo: 'Por monto',
+    gana: 'Una unidad por cada cierto monto gastado (en el ejemplo: 1 por cada 10 en tu moneda).',
+    canjea: 'Al juntar 50 unidades, un descuento fijo en la siguiente compra.',
+    comunica: 'Ticket impreso con el saldo acumulado.',
+    copia: 'La idea de premiar a quien compra mucho. La versión simple: una marca por cada compra que pase de cierto monto.',
+    floja: 'El cliente no sabe cuánto vale lo que lleva sin hacer cuentas; el saldo solo se ve en el ticket.',
+  },
+  {
+    t: 'Barbería de una silla', tipo: 'Por visitas + cumpleaños',
+    gana: 'Una marca por cada corte.',
+    canjea: 'Al quinto corte, el sexto lleva un servicio extra sin costo. En el mes de cumpleaños, un detalle adicional.',
+    comunica: 'El barbero lo menciona al cobrar y manda un mensaje al cliente en su mes de cumpleaños.',
+    copia: 'El umbral corto (el corte se repite cada pocas semanas) y el gesto de cumpleaños.',
+    floja: 'Depende de que el barbero recuerde los cumpleaños; sin registro, se olvida.',
+  },
+  {
+    t: 'Tienda de ropa de barrio', tipo: 'Por niveles',
+    gana: 'Compras acumuladas en el año.',
+    canjea: 'Dos niveles: el segundo da acceso anticipado a la ropa de temporada y un descuento en cada compra.',
+    comunica: 'Al pagar se le dice al cliente en qué nivel está; aviso en redes cuando llega la temporada.',
+    copia: 'El acceso anticipado: no cuesta dinero y se siente exclusivo.',
+    floja: 'Llevar el acumulado anual a mano es difícil; los clientes no saben cuánto les falta para subir.',
+  },
+  {
+    t: 'Lavandería de autoservicio', tipo: 'De pago (membresía)',
+    gana: 'Pagar una cuota mensual.',
+    canjea: 'Un número fijo de cargas al mes y precio preferente en las cargas extra.',
+    comunica: 'Lista de miembros en el mostrador; recordatorio de renovación.',
+    copia: 'El ingreso recurrente. Pero exige cobro mensual y control de vigencias.',
+    floja: 'Si el cliente no usa todas las cargas, siente que pierde y cancela.',
+  },
+  {
+    t: 'Estudio de yoga pequeño', tipo: 'Por acciones',
+    gana: 'Traer a una persona nueva que tome su primera clase.',
+    canjea: 'Una clase sin costo por cada persona nueva.',
+    comunica: 'Se explica al final de la clase y en el grupo de mensajes del estudio.',
+    copia: 'La recompensa por traer a alguien, como complemento de otro programa.',
+    floja: 'Solo premia a quien trae gente; el alumno constante que no recomienda no recibe nada.',
+  },
+  {
+    t: 'Tres negocios de la misma calle', tipo: 'Compartido',
+    gana: 'Una marca por compra en cualquiera de los tres (cafetería, papelería y floristería).',
+    canjea: 'Al llegar a 8 marcas, el cliente elige su premio en uno de los tres.',
+    comunica: 'Cartel igual en los tres mostradores.',
+    copia: 'La alianza con vecinos que no compiten contigo.',
+    floja: 'No hay acuerdo escrito de quién paga el premio cuando se canjea en un negocio lo que se ganó en otro.',
+  },
+];
+const faq = [
+  { q: '¿Estos ejemplos son negocios reales?', a: 'No. Son casos de ejemplo descritos por su oficio, sin nombre ni marca, armados para mostrar cada tipo de programa. Los números son cuentas para practicar, no datos de ningún negocio.' },
+  { q: '¿Puedo analizar el programa de una marca que conozco?', a: 'Sí. Pide los términos y condiciones o pregunta en caja, y llena la ficha de radiografía con lo que te digan. Anota de dónde sacaste cada dato y la fecha, porque las reglas cambian.' },
+  { q: '¿Cuál ejemplo conviene copiar primero?', a: 'Para la mayoría de los negocios de compra frecuente, el de la cafetería de barrio: una regla por visita y un premio fijo. Es el que menos operación exige.' },
+];
+---
+<Base
+  title="Ejemplos de programas de fidelización, analizados uno a uno"
+  description="Siete ejemplos de programas de fidelización abiertos con la misma ficha: cómo se gana, cómo se canjea, cómo se comunica y qué pieza falla."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <Cabeza folio="013" tab="Casos de ejemplo" h1="Siete ejemplos de programas de fidelización, con su expediente" />
+  <p class="lead">Siete negocios de ejemplo, siete tipos de programa y la misma ficha para todos. Al final de cada expediente está la pieza floja: la que conviene revisar si piensas copiarlo.</p>
+
+  <article class="prosa">
+    <p class="nota-c">Todos los casos de esta página son <b>ejemplos</b>: negocios descritos por su oficio, sin nombre ni marca. Las reglas y los números son cuentas para practicar, en tu moneda, no datos de ningún negocio real.</p>
+    <h2>Cómo leer cada expediente</h2>
+    <p>Cada caso se abre con los cuatro campos de la <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a> más una línea extra, «pieza floja», que señala dónde se rompe el programa. Si quieres la teoría detrás de cada modelo, está en <a href="/tipos-de-programas-de-fidelizacion/">tipos de programas de fidelización</a>.</p>
+  </article>
+
+  {ejemplos.map((e, i) => (
+    <section class="exp prosa" aria-labelledby={`e${i}`}>
+      <div class="tab">Expediente 013-{String(i + 1).padStart(2, '0')} · {e.tipo}</div>
+      <div class="hoja">
+        <span class="ejemplo">Ejemplo</span>
+        <h2 id={`e${i}`} style="margin-top:0">{e.t}</h2>
+        <dl>
+          <dt>Cómo se gana</dt><dd>{e.gana}</dd>
+          <dt>Cómo se canjea</dt><dd>{e.canjea}</dd>
+          <dt>Cómo se comunica</dt><dd>{e.comunica}</dd>
+          <dt>Qué se puede copiar</dt><dd>{e.copia}</dd>
+          <dt>Pieza floja</dt><dd>{e.floja}</dd>
+        </dl>
+      </div>
+    </section>
+  ))}
+
+  <article class="prosa">
+    <h2>Lo que se repite en los siete expedientes</h2>
+    <p>Al ponerlos lado a lado aparecen tres patrones que valen para cualquier programa, grande o pequeño:</p>
+    <ol>
+      <li><b>La regla más corta gana.</b> Los programas que se explican en una frase («una marca por visita, la décima es gratis») son los que el personal ofrece sin pensar y el cliente recuerda sin esfuerzo. Los que necesitan una tabla de conversión dependen de que alguien la explique.</li>
+      <li><b>La pieza floja suele ser el registro.</b> En cuatro de los siete casos, el problema no es el premio sino cómo se lleva la cuenta: la tarjeta que se queda en casa, el saldo que solo aparece en el ticket, el cumpleaños que nadie anotó, el acumulado anual que nadie suma.</li>
+      <li><b>El premio no tiene que ser caro.</b> El acceso anticipado de la tienda de ropa, el servicio extra de la barbería o la bebida de la cafetería cuestan poco a precio de costo y el cliente los valora.</li>
+    </ol>
+
+    <h2>Cuenta de ejemplo: cuánto cuesta el premio de la cafetería</h2>
+    <p>Para ver si un premio es sostenible, divide su costo entre las compras que exige. Con números de ejemplo, en tu moneda:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Dato</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Costo de preparar la bebida de premio</td><td>15</td></tr>
+        <tr><td>Compras que exige la regla</td><td>10</td></tr>
+        <tr><td>Costo del premio por cada compra</td><td>15 ÷ 10 = 1.50</td></tr>
+        <tr><td>Precio de venta de una bebida</td><td>45</td></tr>
+        <tr><td>Peso del premio sobre el precio de cada compra</td><td>1.50 ÷ 45 ≈ 3.3 %</td></tr>
+      </tbody>
+    </table></div>
+    <p>Repite la cuenta con tus números. Si ese porcentaje te parece razonable frente a tu margen, el premio se sostiene. Y recuerda que solo lo pagas cuando el cliente ya volvió diez veces.</p>
+
+    <h2>Cómo armar tu propio expediente de un programa real</h2>
+    <p>Si quieres analizar el programa de un negocio que conoces, hazlo como un archivista:</p>
+    <ul>
+      <li><b>Consigue la fuente:</b> los términos y condiciones impresos o en la web del negocio, o la explicación de quien cobra.</li>
+      <li><b>Anota la fecha:</b> las reglas cambian; un expediente sin fecha no sirve para comparar.</li>
+      <li><b>Separa lo que viste de lo que supones:</b> «el cartel dice 10 marcas» es un dato; «seguro les funciona» es una opinión.</li>
+      <li><b>Llena los cuatro campos</b> en la <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a> y guarda el resultado.</li>
+    </ul>
+    <p>Cuando tengas dos o tres expedientes, compáralos con los ocho modelos y decide cuál copiar. Los pasos para ponerlo en marcha están en <a href="/como-crear-un-programa-de-fidelizacion/">cómo crear un programa de fidelización</a>, y el concepto completo, en <a href="/programa-de-fidelizacion-de-clientes/">programa de fidelización de clientes</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="ejemplos-de-programas-de-fidelizacion" titulo="El expediente de la cafetería, sin su pieza floja" id="version-pequena">
+    <p slot="dato" class="dato">El primer ejemplo es el más fácil de copiar, y su pieza floja es la tarjeta de papel. Así se ve la misma regla cuando la tarjeta vive en el celular del cliente.</p>
+  </Transicion>
+
+  <Sigue path={path} />
+</Base>

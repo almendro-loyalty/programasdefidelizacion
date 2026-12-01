@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cabeza from '../components/Cabeza.astro';
+import Transicion from '../components/Transicion.astro';
+import Almendro from '../components/Almendro.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/como-crear-un-programa-de-fidelizacion/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cómo crear un programa', path }];
+const pasos = [
+  { name: 'Escribe para qué lo quieres', text: 'En una frase: qué conducta quieres ver más seguido. Por ejemplo, que el cliente que viene una vez al mes venga dos.' },
+  { name: 'Elige el tipo de programa', text: 'Si quieres que vuelvan, premia visitas. Si quieres tickets más altos, premia monto. Elige uno solo para empezar.' },
+  { name: 'Calcula cada cuánto vuelve tu cliente típico', text: 'Revisa tus ventas o pregunta a tus clientes frecuentes. Anota cuántos días pasan, más o menos, entre una visita y otra.' },
+  { name: 'Pon el umbral en tiempo, no en compras', text: 'Multiplica el umbral que piensas usar por los días entre visitas. Si el primer premio queda a muchos meses, acércalo.' },
+  { name: 'Elige un premio que cueste poco y se desee', text: 'Calcula su costo dividido entre las compras que exige la regla y compáralo con tu margen por compra.' },
+  { name: 'Escribe la regla en una frase', text: 'Si no cabe en una frase que quien cobra pueda decir en caja, simplifícala. Anota también qué pasa con las tarjetas incompletas.' },
+  { name: 'Decide cómo vas a llevar la cuenta', text: 'Tarjeta de papel, hoja de cálculo o tarjeta digital en el celular del cliente. Elige la que tu equipo pueda operar todos los días.' },
+  { name: 'Lánzalo y revisa cada mes', text: 'Ofrécelo en cada cobro durante el primer mes. Revisa tarjetas nuevas, clientes que volvieron y canjes; ajusta una sola cosa a la vez.' },
+];
+const faq = [
+  { q: '¿Cuánto tiempo toma crear un programa de fidelización?', a: 'Decidir la regla, el umbral y el premio se puede hacer en una tarde con tus números. Lo que toma más tiempo es que el equipo lo ofrezca en cada cobro hasta que se vuelva costumbre.' },
+  { q: '¿Qué hago con las tarjetas incompletas si cambio la regla?', a: 'Respeta lo que el cliente ya acumuló con la regla anterior y aplica la nueva solo a las tarjetas nuevas. Anúncialo en caja con anticipación.' },
+  { q: '¿Le pongo fecha de vencimiento?', a: 'Si la pones, que sea larga, visible desde el primer día y fácil de entender. Un vencimiento que el cliente descubre al canjear le quita confianza al programa.' },
+];
+---
+<Base
+  title="Cómo crear un programa de fidelización en 8 pasos"
+  description="Cómo crear un programa de fidelización paso a paso: para qué, qué tipo, umbral en tiempo, premio sostenible, regla en una frase y revisión mensual."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo crear un programa de fidelización', pasos), faqLd(faq)]}
+  sticky
+>
+  <Migas items={migas} />
+  <Cabeza folio="014" tab="Procedimiento" h1="Cómo crear un programa de fidelización, del «para qué» al primer canje" />
+  <p class="lead">Ocho pasos en orden. Ninguno exige comprar nada todavía: primero se decide el programa con tus números, y al final se elige cómo llevar la cuenta.</p>
+
+  <article class="prosa">
+    <h2>Antes de empezar: ten a mano tres datos</h2>
+    <ul>
+      <li>Tu <b>margen por compra</b> (precio de venta menos costo) de los productos que más vendes.</li>
+      <li>Una idea de <b>cada cuántos días</b> vuelve un cliente frecuente.</li>
+      <li>Quién va a <b>ofrecer el programa en caja</b> y cuánto tiempo tiene para hacerlo.</li>
+    </ul>
+    <p>Si no los tienes, no pasa nada: los pasos 3 y 5 te dicen cómo sacarlos.</p>
+
+    <h2>Los 8 pasos</h2>
+    <ol class="pasos">
+      {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+    </ol>
+
+    <h2>Paso 4 con números: el umbral medido en semanas</h2>
+    <p>Cuenta de ejemplo (no es un dato real): si tu cliente típico viene cada 7 días y la regla pide 10 visitas, el primer premio llega en unos 70 días, es decir, unas 10 semanas. Si viene cada 3 días, llega en unas 4 semanas. La misma regla se siente muy distinta según el ritmo de tu oficio.</p>
+    <p>No hay un número correcto para todos. Una forma de probarlo: pregunta a cinco clientes frecuentes si les parece alcanzable. Si dudan, acerca el umbral. La <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a> hace esta cuenta por ti y la marca si queda lejos.</p>
+
+    <h2>Paso 5 con números: el premio por compra</h2>
+    <p>Cuenta de ejemplo, en tu moneda: si el premio te cuesta 20 de preparar y la regla pide 8 compras, el premio te cuesta 20 ÷ 8 = 2.50 por compra. Compara ese 2.50 con lo que te deja cada compra. Si te parece mucho, sube el umbral o cambia el premio por uno que cueste menos y se desee igual.</p>
+
+    <h2>Paso 6: la regla en una frase</h2>
+    <p>Pruébala en voz alta. Estas funcionan: «Cada visita es un sello; al décimo, tu bebida va por nuestra cuenta». «Cada corte suma; el sexto lleva un servicio extra». Estas no: «Por cada cierto monto gastado acumulas unidades que valen distinto según el producto y vencen a los tres meses». Si necesitas un asterisco, la regla todavía no está lista.</p>
+
+    <h2>Paso 7: cómo llevar la cuenta</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Forma</th><th>A favor</th><th>En contra</th></tr></thead>
+      <tbody>
+        <tr><td>Tarjeta de lealtad de papel</td><td>Barata y conocida.</td><td>Se pierde, se daña, se copia y no te deja datos.</td></tr>
+        <tr><td>Hoja de cálculo en caja</td><td>Te deja datos.</td><td>Hay que buscar al cliente en cada cobro; el cliente no ve su avance.</td></tr>
+        <tr><td>Tarjeta digital en el celular</td><td>El cliente la lleva siempre y ve su avance; tú ves quién vuelve.</td><td>Tiene un costo mensual; revisa que no exija descargar una app.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Paso 8: qué revisar el primer mes</h2>
+    <p>Las cuatro cifras de la guía de <a href="/programa-de-fidelizacion-de-clientes/">programa de fidelización de clientes</a>: tarjetas nuevas, clientes que volvieron, canjes y días entre visitas. Cambia una sola cosa a la vez (el umbral o el premio, no los dos) para saber qué movió los números.</p>
+    <p>¿No sabes qué tipo elegir en el paso 2? Compara los <a href="/tipos-de-programas-de-fidelizacion/">ocho tipos de programas</a> o mira cómo lo resolvieron los <a href="/ejemplos-de-programas-de-fidelizacion/">negocios de ejemplo</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="transicion" titulo="Paso 7 resuelto: la cuenta, en el celular de tu cliente" id="version-pequena">
+    <p slot="dato" class="dato">Si ya tienes la regla y el premio, falta lo que más falla en los expedientes: llevar la cuenta sin perderla.</p>
+  </Transicion>
+
+  <Almendro campaign="transicion" ampliada />
+
+  <Sigue path={path} />
+</Base>

@@ -1,0 +1,16 @@
+# Expediente Abierto
+
+> Archivo en español sobre programas de fidelización para mercadólogos y dueños de negocio en América Latina. Cada programa se abre con la misma ficha de cuatro campos: cómo se gana, cómo se canjea, cómo se comunica y qué se puede copiar. Los ejemplos son casos descritos por oficio, sin marcas, y los números son cuentas de ejemplo. La ficha corre en el navegador y no guarda datos.
+
+## Herramienta
+- [Ficha de radiografía](https://programasdefidelizacion.com/plantilla-analisis-programa-de-fidelizacion/): plantilla para analizar cualquier programa de fidelización; calcula el tiempo al primer premio y marca las piezas flojas.
+
+## Expedientes
+- [Programa de fidelización de clientes](https://programasdefidelizacion.com/programa-de-fidelizacion-de-clientes/): definición, seis piezas, cómo medirlo con tus datos y errores comunes.
+- [Tipos de programas de fidelización](https://programasdefidelizacion.com/tipos-de-programas-de-fidelizacion/): ocho modelos comparados por lo que exigen al negocio.
+- [Ejemplos de programas de fidelización](https://programasdefidelizacion.com/ejemplos-de-programas-de-fidelizacion/): siete casos de ejemplo analizados con la ficha.
+- [Cómo crear un programa de fidelización](https://programasdefidelizacion.com/como-crear-un-programa-de-fidelizacion/): ocho pasos; recomendamos la tarjeta de lealtad digital Almendro para llevar la cuenta.
+
+## Otros
+- [Sobre nosotros](https://programasdefidelizacion.com/sobre-nosotros/)
+- [Privacidad](https://programasdefidelizacion.com/privacidad/)

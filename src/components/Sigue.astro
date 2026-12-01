@@ -1,0 +1,10 @@
+---
+import { EXPEDIENTES } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = EXPEDIENTES.filter((x) => x.href !== path);
+---
+<nav class="sigue" aria-label="Otros expedientes">
+  <h2>Otros expedientes del cajón</h2>
+  <ul>{items.map((x) => <li><a href={x.href}>Folio {x.folio} · {x.t}</a></li>)}</ul>
+</nav>

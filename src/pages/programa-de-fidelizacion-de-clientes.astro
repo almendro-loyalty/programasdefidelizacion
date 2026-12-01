@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cabeza from '../components/Cabeza.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/programa-de-fidelizacion-de-clientes/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Programa de fidelización de clientes', path }];
+const faq = [
+  { q: '¿Un programa de fidelización es lo mismo que un descuento?', a: 'No. Un descuento se da a cualquiera, una vez. Un programa de fidelización premia la repetición: el beneficio llega después de varias compras o visitas y solo al cliente que vuelve.' },
+  { q: '¿Necesito una app para tener un programa de fidelización de clientes?', a: 'No. Necesitas una regla, un premio y una forma de llevar la cuenta. La cuenta puede ir en una tarjeta de papel, en una hoja de cálculo o en una tarjeta digital en el celular del cliente. La app es solo una de las formas de llevarla.' },
+  { q: '¿Cuánto debe costar el premio?', a: 'Calcúlalo con tu costo, no con tu precio de venta. Divide el costo del premio entre las compras que exige la regla: ese es el costo por compra. Si ese número te parece razonable frente al margen de cada compra, el premio es sostenible.' },
+  { q: '¿Cada cuánto debo revisar el programa?', a: 'Una revisión corta cada mes (cuántas tarjetas nuevas, cuántos canjes) y una revisión completa con la ficha de radiografía cada tres o seis meses, o cuando cambies precios.' },
+];
+---
+<Base
+  title="Programa de fidelización de clientes: qué es, pieza a pieza"
+  description="Qué es un programa de fidelización de clientes, las seis piezas que lo forman, qué no es, cómo saber si funciona con tus propios datos y errores comunes."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <Cabeza folio="011" tab="Concepto" h1="Qué es un programa de fidelización de clientes, pieza por pieza" />
+  <p class="lead">Un programa de fidelización de clientes es una promesa con reglas: si vuelves, recibes algo. Parece simple, y lo es, pero tiene seis piezas. Cuando una falla, el programa entero deja de funcionar aunque las otras cinco estén bien.</p>
+
+  <article class="prosa">
+    <h2>La definición que usamos en este archivo</h2>
+    <p>Un <b>programa de fidelización de clientes</b> es un sistema que registra las compras o visitas repetidas de una persona y le entrega un beneficio cuando cumple una condición conocida de antemano. Tiene tres rasgos que lo separan de una promoción cualquiera:</p>
+    <ul>
+      <li><b>Es acumulativo:</b> lo que el cliente hace hoy cuenta para mañana.</li>
+      <li><b>Es público:</b> la regla se conoce antes de empezar; el cliente sabe qué tiene que hacer.</li>
+      <li><b>Es personal:</b> el avance pertenece a una persona (o a su tarjeta), no a cualquiera que pase por la caja.</li>
+    </ul>
+    <p>Con esos tres rasgos ya tienes un programa, aunque se lleve en una tarjeta de lealtad de papel. Sin alguno de ellos tienes otra cosa: una oferta, una rifa o un descuento.</p>
+
+    <h2>Las seis piezas de cualquier programa</h2>
+    <p>Abre cualquier programa, del más sencillo al más elaborado, y vas a encontrar estas seis piezas. En la <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a> las agrupamos en cuatro campos, pero aquí las separamos para explicarlas.</p>
+
+    <h3>1. La acción que se premia</h3>
+    <p>Qué tiene que hacer el cliente para avanzar: visitar, gastar cierto monto, comprar un producto concreto, recomendar o pagar una cuota. Es la pieza que más define el programa, porque decide qué conducta vas a ver más seguido. Si premias visitas, vas a ver más visitas; si premias monto, vas a ver tickets más altos, no necesariamente más visitas.</p>
+
+    <h3>2. La unidad de cuenta</h3>
+    <p>Cómo se anota el avance: sellos, puntos, visitas, saldo o nivel. Es la pieza que el cliente ve. Una unidad simple («llevas 6 de 10») se entiende sin explicación; una unidad que exige hacer cuentas («cada 1 vale tanto, y se convierte así») necesita más comunicación para que el cliente la valore.</p>
+
+    <h3>3. El umbral</h3>
+    <p>Cuánto hace falta para el primer premio. Es la pieza más sensible. Un umbral muy alto hace que el cliente olvide la tarjeta antes de llegar; uno muy bajo regala el margen. La forma de calibrarlo es pensar en tiempo, no en compras: multiplica el umbral por cada cuántos días viene un cliente típico. La <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha</a> hace esa cuenta por ti.</p>
+
+    <h3>4. El premio</h3>
+    <p>Qué recibe el cliente al cruzar el umbral. Puede ser un producto, un descuento, un servicio extra o un trato especial (pasar primero, una atención de cortesía). El mejor premio es el que el cliente desea y a ti te cuesta poco: por eso el costo se calcula con tu costo, no con tu precio de venta.</p>
+
+    <h3>5. El canje</h3>
+    <p>Cómo se cobra el premio: en el momento, en la próxima visita, eligiendo de un catálogo, con una fecha límite. Es la pieza que más se descuida. Un canje con trámites (llenar un formulario, presentar un ticket, esperar a otra sucursal) apaga el entusiasmo justo cuando el cliente debería estar más contento.</p>
+
+    <h3>6. La comunicación y el registro</h3>
+    <p>Cómo se entera el cliente de que el programa existe, de cuánto lleva y de cuánto le falta; y cómo te enteras tú de quién vuelve. Aquí entran el cartel junto a la caja, la frase que dice quien cobra, la tarjeta en el celular y los mensajes. Un programa que nadie recuerda es un programa que no existe.</p>
+
+    <h2>Lo que no es un programa de fidelización</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Se confunde con</th><th>Por qué no es lo mismo</th></tr></thead>
+      <tbody>
+        <tr><td>Descuento permanente</td><td>Lo recibe cualquiera desde la primera compra; no premia volver.</td></tr>
+        <tr><td>Promoción de temporada</td><td>Dura unos días y no acumula nada para después.</td></tr>
+        <tr><td>Rifa o sorteo</td><td>El premio depende de la suerte, no de lo que hizo el cliente.</td></tr>
+        <tr><td>Base de datos de clientes</td><td>Sirve para registrar, pero sin regla ni premio no le promete nada al cliente.</td></tr>
+        <tr><td>Programa de referidos</td><td>Premia traer a otra persona, no volver uno mismo. Puede ser parte de un programa, pero es otra pieza.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Para quién tiene sentido</h2>
+    <p>Un programa de fidelización de clientes rinde más cuando se cumplen tres condiciones: el cliente puede comprar seguido (café, pan, comida, corte de pelo, lavandería), tiene alternativas cerca y el margen de cada compra permite regalar algo de vez en cuando. Si vendes algo que se compra una vez cada varios años, un programa por visitas no tiene sentido; ahí funcionan mejor el servicio posventa o la recomendación.</p>
+    <p>Si dudas de cuál te conviene, la tabla de <a href="/tipos-de-programas-de-fidelizacion/">tipos de programas de fidelización</a> compara ocho modelos por lo que le exigen al negocio.</p>
+
+    <h2>Cómo saber si tu programa funciona (con tus propios datos)</h2>
+    <p>No hace falta un estudio de mercado. Hacen falta cuatro números que puedes sacar tú, cada mes, de tu registro de tarjetas o de tu caja:</p>
+    <ol>
+      <li><b>Tarjetas nuevas del mes:</b> cuántos clientes entraron al programa. Si es bajo, el problema es la comunicación (nadie lo ofrece en caja o el cartel no se ve).</li>
+      <li><b>Clientes que volvieron:</b> de los que tienen tarjeta, cuántos sumaron al menos una visita más en el mes. Si es bajo, revisa el umbral o el premio.</li>
+      <li><b>Canjes del mes:</b> cuántos premios se entregaron. Si nadie canjea, el umbral está lejos o el canje es complicado.</li>
+      <li><b>Días entre visitas:</b> para los clientes que conoces, cuántos días pasan entre una visita y la siguiente. Si baja con el tiempo, el programa está haciendo su trabajo.</li>
+    </ol>
+    <p class="nota-c">Cuenta de ejemplo (no es un dato real): si en un mes entregaste 40 tarjetas y 18 de esas personas volvieron al menos una vez, tu tasa de regreso de ese mes es 18 ÷ 40 = 45 %. Compárala con el mes siguiente, no con otros negocios: cada oficio tiene su ritmo.</p>
+
+    <h2>Cinco errores que vemos en casi todos los expedientes</h2>
+    <ul>
+      <li><b>Copiar el programa de una cadena grande.</b> Los niveles, catálogos y puntos convertibles necesitan sistemas y personal. Un negocio pequeño copia la idea, no la maquinaria.</li>
+      <li><b>Premio caro, umbral lejano.</b> Para que el premio «se vea grande», se pone muy lejos. El cliente no llega y el programa se olvida.</li>
+      <li><b>Nadie lo ofrece en caja.</b> El cartel no basta. Si quien cobra no pregunta «¿ya tienes tu tarjeta?», el programa crece muy despacio.</li>
+      <li><b>Reglas en letra chica.</b> Excepciones, fechas de vencimiento y productos excluidos que el cliente descubre al canjear. Cada sorpresa resta confianza.</li>
+      <li><b>No mirar los datos.</b> Sin registro, no sabes si el programa trae gente de vuelta o solo regala premios a quien igual iba a volver.</li>
+    </ul>
+    <p>Puedes ver estos errores en acción en los <a href="/ejemplos-de-programas-de-fidelizacion/">ejemplos analizados</a>: cada expediente señala qué pieza está floja.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="programa-de-fidelizacion-de-clientes" titulo="Las seis piezas, en una tarjeta que tu cliente no pierde" id="version-pequena">
+    <p slot="dato" class="dato">Para un negocio pequeño, la versión más sencilla de las seis piezas es una tarjeta de sellos: la acción es la visita, la unidad es el sello, el umbral y el premio los eliges tú, el canje es en caja y el registro queda guardado. El punto débil suele ser el papel.</p>
+  </Transicion>
+
+  <Sigue path={path} />
+</Base>

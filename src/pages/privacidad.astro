@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { CORREO } from '../data/site';
+---
+<Base
+  title="Privacidad · Expediente Abierto"
+  description="Política de privacidad de Expediente Abierto: la ficha de radiografía corre en tu navegador y no guarda lo que escribes."
+  path="/privacidad/"
+>
+  <article class="prosa">
+    <div class="tab">Folio 002 · Privacidad</div>
+    <h1>Política de privacidad</h1>
+    <p>Corta y clara. Última actualización: 1 de diciembre de 2026.</p>
+    <h2>La ficha no guarda nada</h2>
+    <p>Lo que escribes en la <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a> se procesa en tu navegador. No se manda a ningún servidor y no lo guardamos. Cuando cierras la página, se borra.</p>
+    <h2>Qué no hacemos</h2>
+    <ul>
+      <li>No pedimos registro ni correo para leer los expedientes o usar la ficha.</li>
+      <li>No usamos cookies propias.</li>
+      <li>No vendemos ni compartimos datos personales.</li>
+    </ul>
+    <h2>Datos técnicos</h2>
+    <p>Como cualquier sitio web, el servidor que entrega estas páginas puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos. Si más adelante sumamos una herramienta de medición de visitas, lo diremos aquí antes de activarla.</p>
+    <h2>Enlaces a otros sitios</h2>
+    <p>Algunas páginas enlazan a otros sitios, como el de la tarjeta de lealtad digital que recomendamos. Esos sitios tienen su propia política de privacidad.</p>
+    <h2>Contacto</h2>
+    <p>Para cualquier duda sobre privacidad, escríbenos a <a href={`mailto:${CORREO}`}>{CORREO}</a>. También puedes leer <a href="/sobre-nosotros/">quiénes somos</a> o volver al <a href="/">índice del archivo</a>.</p>
+  </article>
+</Base>

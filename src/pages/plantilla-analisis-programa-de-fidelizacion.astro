@@ -1,0 +1,222 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cabeza from '../components/Cabeza.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/plantilla-analisis-programa-de-fidelizacion/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Ficha de radiografía', path }];
+const pasos = [
+  { name: 'Consigue la regla', text: 'Lee los términos y condiciones del programa o pregunta en caja qué hay que hacer para ganar y qué se recibe.' },
+  { name: 'Llena cómo se gana', text: 'Elige qué acción se premia, cuántas hacen falta para el primer premio y cada cuántos días vuelve un cliente típico.' },
+  { name: 'Llena cómo se canjea y cómo se comunica', text: 'Anota el premio, la forma de canje y por qué canales se entera el cliente.' },
+  { name: 'Lee la revisión y lo que se puede copiar', text: 'La ficha calcula en cuánto tiempo llega el primer premio y marca las piezas flojas.' },
+];
+const faq = [
+  { q: '¿Se guarda lo que escribo en la ficha?', a: 'No. La ficha corre en tu navegador y no manda nada a ningún servidor. Si quieres conservar el expediente, cópialo o imprime la página.' },
+  { q: '¿Por qué marca un aviso si el primer premio queda a más de 90 días?', a: 'Es un criterio editorial de este archivo, no un dato medido: a esa distancia es fácil que el cliente olvide la tarjeta antes de llegar. Compruébalo con tus clientes: pregunta a cinco frecuentes si el premio les parece alcanzable.' },
+  { q: '¿Sirve para analizar el programa de una cadena grande?', a: 'Sí. Llena los campos con lo que diga su regla pública. El campo «qué se puede copiar» te dirá qué parte es repetible en un negocio pequeño y cuál exige sistemas que quizá no necesitas.' },
+];
+---
+<Base
+  title="Plantilla para analizar un programa de fidelización"
+  description="Ficha de radiografía gratis: llena cuatro campos y analiza cualquier programa de fidelización. Calcula el tiempo al primer premio y las piezas flojas."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Cómo analizar un programa de fidelización con la ficha de radiografía', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <Cabeza folio="015" tab="Herramienta" h1="Ficha de radiografía: la plantilla para analizar cualquier programa" />
+  <p class="lead">Llena cuatro campos: te devolvemos el expediente sellado, el tiempo al primer premio y las piezas flojas.</p>
+
+  <section class="tool" id="ficha" aria-label="Ficha de radiografía">
+    <div class="hoja">
+      <span class="ejemplo">Valores de ejemplo: cámbialos por los del programa que analizas</span>
+      <h2>Llena la ficha</h2>
+      <form id="fx" novalidate>
+        <div class="campo"><label for="nombre">Nombre del programa</label><input id="nombre" type="text" value="Tarjeta del café" maxlength="60" autocomplete="off"></div>
+        <div class="campo"><label for="gana">1. Cómo se gana</label>
+          <select id="gana">
+            <option value="visita" selected>Por visita o compra (una marca cada vez)</option>
+            <option value="monto">Por monto gastado (puntos)</option>
+            <option value="producto">Por un producto concreto</option>
+            <option value="nivel">Por niveles (acumulado en un periodo)</option>
+            <option value="membresia">Pagando una membresía</option>
+            <option value="saldo">Saldo a favor (un % de cada compra)</option>
+            <option value="accion">Por acciones (recomendar, opinar)</option>
+            <option value="compartido">Compartido entre varios negocios</option>
+          </select>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="umbral">Compras para el primer premio</label><input id="umbral" type="number" inputmode="numeric" min="1" step="1" value="10"><p class="ayuda">Si es por monto, cuántas compras típicas hacen falta.</p></div>
+          <div class="campo"><label for="dias">Días entre visitas de un cliente típico</label><input id="dias" type="number" inputmode="numeric" min="1" step="1" value="7"><p class="ayuda">Una idea basta: 3, 7, 15, 30…</p></div>
+        </div>
+        <div class="campo"><label for="canje">2. Cómo se canjea</label>
+          <select id="canje">
+            <option value="fijo" selected>Premio fijo (un producto o servicio)</option>
+            <option value="desc">Descuento en una compra</option>
+            <option value="catalogo">Elegir de un catálogo</option>
+            <option value="permanente">Beneficio permanente (mientras dure)</option>
+            <option value="saldo">Saldo para gastar</option>
+          </select>
+        </div>
+        <div class="campo"><label for="premio">Premio</label><input id="premio" type="text" value="1 bebida gratis" maxlength="60" autocomplete="off"></div>
+        <div class="campo"><fieldset><legend>3. Cómo se comunica</legend>
+          <div class="chk">
+            <label><input type="checkbox" name="com" value="caja" checked> Lo ofrecen en caja</label>
+            <label><input type="checkbox" name="com" value="cartel" checked> Cartel en el local</label>
+            <label><input type="checkbox" name="com" value="celular"> En el celular del cliente</label>
+            <label><input type="checkbox" name="com" value="mensajes"> Mensajes o correo</label>
+            <label><input type="checkbox" name="com" value="redes"> Redes sociales</label>
+          </div></fieldset>
+        </div>
+        <div class="campo"><label for="registro">Cómo se lleva la cuenta</label>
+          <select id="registro">
+            <option value="papel" selected>Tarjeta de lealtad de papel</option>
+            <option value="hoja">Hoja de cálculo o cuaderno en caja</option>
+            <option value="digital">Tarjeta digital en el celular</option>
+            <option value="app">App propia que hay que descargar</option>
+            <option value="nose">No lo sé</option>
+          </select>
+        </div>
+        <div class="campo"><fieldset><legend>Letra chica</legend>
+          <div class="chk"><label><input type="checkbox" id="chica"> Tiene vencimientos o productos excluidos</label></div></fieldset>
+        </div>
+        <button type="submit" class="btn">Analizar el programa</button>
+      </form>
+    </div>
+
+    <div class="res" id="res" aria-live="polite" hidden>
+      <div class="tab" id="r-folio">Expediente</div>
+      <div class="hoja">
+        <h3 id="r-nombre">—</h3>
+        <span class="sello" aria-hidden="true"><b>Analizado</b><span id="r-sello">folio</span></span>
+        <p>Primer premio en <span class="cifra" id="r-dias">—</span> <span id="r-sem"></span></p>
+        <dl>
+          <dt>1. Cómo se gana</dt><dd id="r-gana"></dd>
+          <dt>2. Cómo se canjea</dt><dd id="r-canje"></dd>
+          <dt>3. Cómo se comunica</dt><dd id="r-com"></dd>
+          <dt>4. Qué se puede copiar</dt><dd id="r-copia"></dd>
+        </dl>
+        <h4 style="font:400 19px/1.2 var(--fd);margin:18px 0 0">Revisión</h4>
+        <ul class="rev" id="r-rev"></ul>
+        <button type="button" class="btn sec mini" id="r-copiar-exp">Copiar el expediente</button>
+      </div>
+    </div>
+  </section>
+
+  <Transicion campaign="plantilla-analisis-programa-de-fidelizacion" titulo="Versión para negocio pequeño de este expediente" id="transicion" oculto>
+    <p slot="dato" class="dato" id="t-dato"></p>
+    <Fragment slot="chip">
+      <p class="aim">Usa estos datos en el registro:</p>
+      <div class="aim-chip"><span id="t-chip">Tarjeta del café · 10 sellos · 1 bebida gratis</span><button type="button" class="btn sec mini" id="t-copiar">Copiar</button></div>
+    </Fragment>
+  </Transicion>
+
+  <article class="prosa">
+    <h2>Qué es la ficha de radiografía</h2>
+    <p>Es la plantilla con la que están abiertos todos los <a href="/ejemplos-de-programas-de-fidelizacion/">ejemplos de este archivo</a>. Sirve para analizar un programa de fidelización ajeno (para aprender de él) o el tuyo (para ver dónde falla). Tiene cuatro campos porque, cuando se le quita el empaque, cualquier programa responde cuatro preguntas.</p>
+
+    <h2>Los cuatro campos, explicados</h2>
+    <h3>1. Cómo se gana</h3>
+    <p>Qué hace el cliente para avanzar y cuánto le falta para el primer premio. Aquí importa más el tiempo que el número: 10 compras no se sienten igual si el cliente viene cada 3 días que si viene cada mes. Por eso la ficha te pide los días entre visitas y convierte el umbral en semanas.</p>
+    <h3>2. Cómo se canjea</h3>
+    <p>Qué recibe y cómo lo cobra. Un premio fijo se entiende solo; un catálogo da opciones pero obliga a elegir; un beneficio permanente necesita reglas para mantenerlo. Anota también si hay trámites para canjear: cada paso extra resta.</p>
+    <h3>3. Cómo se comunica</h3>
+    <p>Por dónde se entera el cliente de que el programa existe y de cuánto lleva. El canal que más pesa es el más barato: que quien cobra lo ofrezca en cada compra. Un programa que solo vive en un cartel crece despacio.</p>
+    <h3>4. Qué se puede copiar</h3>
+    <p>La parte que un negocio pequeño puede repetir sin un equipo de sistemas. La ficha la deduce del tipo de programa: los modelos por visita y por producto se copian casi enteros; los de niveles, membresía y saldo se copian en su idea, con una versión más simple.</p>
+
+    <h2>Qué revisa la ficha</h2>
+    <p>Los avisos salen de criterios editoriales de este archivo (no de estadísticas). Cada uno te dice qué comprobar:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Aviso</th><th>Por qué</th><th>Cómo comprobarlo</th></tr></thead>
+      <tbody>
+        <tr><td>Primer premio a más de 90 días</td><td>Es fácil olvidar la tarjeta antes de llegar.</td><td>Pregunta a cinco clientes frecuentes si les parece alcanzable.</td></tr>
+        <tr><td>Primer premio en menos de 14 días</td><td>Puede regalar margen a quien igual iba a volver.</td><td>Calcula el costo del premio dividido entre las compras que exige.</td></tr>
+        <tr><td>No se ofrece en caja</td><td>El canal más directo queda sin usar.</td><td>Cuenta en un día cuántas veces se ofreció.</td></tr>
+        <tr><td>Cuenta en papel</td><td>La tarjeta se pierde, se daña, se copia y no deja datos.</td><td>Cuenta cuántas tarjetas a medias quedan sin volver.</td></tr>
+        <tr><td>Modelo que exige sistemas</td><td>Niveles, membresías y saldos piden cálculo y control.</td><td>Pregunta quién lo opera y cuánto tiempo le toma.</td></tr>
+        <tr><td>Letra chica</td><td>Las sorpresas al canjear restan confianza.</td><td>Lee las condiciones como si fueras cliente nuevo.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>La plantilla en texto, para copiar a mano</h2>
+    <p>Si prefieres llenarla en papel o en tu editor de texto, esta es la plantilla completa:</p>
+    <div class="hoja" style="margin-bottom:1.2em">
+      <p style="margin:0">EXPEDIENTE N.º ___ · Fecha: ___ · Fuente: ___<br>Programa: ___<br>1. Cómo se gana: ___ (compras para el primer premio: ___ · días entre visitas: ___)<br>2. Cómo se canjea: ___ (premio: ___)<br>3. Cómo se comunica: ___<br>4. Qué se puede copiar: ___<br>Pieza floja: ___</p>
+    </div>
+    <p>Anota siempre la fuente y la fecha: es lo que convierte una opinión en un expediente que puedes comparar después. Para saber qué modelo es cada programa, usa la tabla de <a href="/tipos-de-programas-de-fidelizacion/">tipos de programas de fidelización</a>; si vas a crear el tuyo, sigue con <a href="/como-crear-un-programa-de-fidelizacion/">cómo crear un programa de fidelización</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Sigue path={path} />
+</Base>
+
+<script>
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const val = (id: string) => (($('#' + id) as HTMLInputElement).value || '').trim();
+const num = (id: string) => { const n = parseInt(val(id), 10); return isFinite(n) && n > 0 ? n : 0; };
+const GANA: Record<string, string> = { visita: 'Por visita o compra', monto: 'Por monto gastado', producto: 'Por un producto concreto', nivel: 'Por niveles', membresia: 'Pagando una membresía', saldo: 'Saldo a favor', accion: 'Por acciones', compartido: 'Compartido entre negocios' };
+const CANJE: Record<string, string> = { fijo: 'Premio fijo', desc: 'Descuento', catalogo: 'Catálogo para elegir', permanente: 'Beneficio permanente', saldo: 'Saldo para gastar' };
+const COM: Record<string, string> = { caja: 'en caja', cartel: 'cartel en el local', celular: 'en el celular del cliente', mensajes: 'mensajes o correo', redes: 'redes sociales' };
+const COPIA: Record<string, string> = {
+  visita: 'Casi todo: la regla por visita y el premio fijo se repiten tal cual.',
+  producto: 'Casi todo, aunque solo mueve un producto. Para que vuelvan por cualquier cosa, cuenta cada visita.',
+  monto: 'La idea de premiar a quien compra más. Versión simple: una marca por cada compra que pase de cierto monto.',
+  nivel: 'El trato especial del nivel alto (acceso anticipado, atención preferente). Versión simple: un premio fijo al llegar a cierto número de visitas.',
+  membresia: 'El compromiso del cliente. Pero exige cobro recurrente; para empezar, una regla por visitas es más fácil.',
+  saldo: 'El beneficio en dinero. Versión simple: un premio fijo cada cierto número de compras, sin llevar saldos.',
+  accion: 'El premio por recomendar, como complemento de un programa por visitas.',
+  compartido: 'La alianza con vecinos que no compiten contigo, con un acuerdo escrito de quién paga cada premio.',
+};
+const fx = $('#fx') as HTMLFormElement, res = $('#res'), trans = $('#transicion');
+let texto = '';
+function folio(s: string) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 997; return '015-' + String(h).padStart(3, '0'); }
+function analizar() {
+  const nombre = val('nombre') || 'Programa sin nombre';
+  const gana = val('gana'), canje = val('canje'), registro = val('registro');
+  const premio = val('premio') || 'premio por definir';
+  const umbral = num('umbral') || 1, dias = num('dias') || 1;
+  const com = Array.from(document.querySelectorAll<HTMLInputElement>('input[name=com]:checked')).map((i) => i.value);
+  const total = umbral * dias, sem = total / 7;
+  const fol = folio(nombre + gana + umbral);
+  $('#r-folio').textContent = 'Expediente ' + fol;
+  $('#r-sello').textContent = 'folio ' + fol.slice(4);
+  $('#r-nombre').textContent = nombre;
+  $('#r-dias').textContent = total + ' días';
+  $('#r-sem').textContent = '(≈ ' + (sem < 10 ? sem.toFixed(1) : Math.round(sem)) + ' semanas: ' + umbral + ' compras × ' + dias + ' días)';
+  $('#r-gana').textContent = GANA[gana] + ': ' + umbral + ' para el primer premio.';
+  $('#r-canje').textContent = CANJE[canje] + ': ' + premio + '.';
+  $('#r-com').textContent = com.length ? com.map((c) => COM[c]).join(', ') + '.' : 'No se comunica por ningún canal.';
+  $('#r-copia').textContent = COPIA[gana];
+  const rev: [string, string][] = [];
+  if (total > 90) rev.push(['ojo', `El primer premio queda a ${total} días. Acércalo: con ${Math.max(1, Math.floor(90 / dias))} compras llegaría en unos ${Math.max(1, Math.floor(90 / dias)) * dias} días.`]);
+  else if (total < 14) rev.push(['ojo', `El primer premio llega en ${total} días. Revisa que el costo del premio entre ${umbral} compras no se coma tu margen.`]);
+  else rev.push(['ok', `Primer premio en ${total} días: alcanzable para un cliente que vuelve cada ${dias} días.`]);
+  rev.push(com.includes('caja') ? ['ok', 'Se ofrece en caja: el canal más directo está cubierto.'] : ['ojo', 'Nadie lo ofrece en caja. Pide que se pregunte en cada cobro.']);
+  if (registro === 'papel') rev.push(['ojo', 'La cuenta va en papel: la tarjeta se pierde, se daña, se copia y no te deja datos.']);
+  else if (registro === 'app') rev.push(['ojo', 'Exige descargar una app: un paso más antes de la primera marca.']);
+  else if (registro === 'nose') rev.push(['ojo', 'No sabes cómo se lleva la cuenta: pregúntalo, es la pieza que más falla.']);
+  else rev.push(['ok', registro === 'digital' ? 'La cuenta vive en el celular del cliente.' : 'La cuenta deja datos, aunque el cliente no ve su avance.']);
+  if (['nivel', 'membresia', 'saldo', 'monto'].includes(gana)) rev.push(['ojo', 'Este modelo exige cálculo y control: pregunta quién lo opera.']);
+  if (($('#chica') as HTMLInputElement).checked) rev.push(['ojo', 'Tiene letra chica: que el cliente la conozca antes de empezar, no al canjear.']);
+  const ul = $('#r-rev'); ul.textContent = '';
+  rev.forEach(([k, t]) => { const li = document.createElement('li'); li.className = k; li.textContent = t; ul.append(li); });
+  texto = `Expediente ${fol} · ${nombre}\n1. Cómo se gana: ${$('#r-gana').textContent}\n2. Cómo se canjea: ${$('#r-canje').textContent}\n3. Cómo se comunica: ${$('#r-com').textContent}\n4. Qué se puede copiar: ${COPIA[gana]}\nPrimer premio en ${total} días.\n` + rev.map(([k, t]) => (k === 'ok' ? '✓ ' : '! ') + t).join('\n');
+  res.hidden = false;
+  const u = ['visita', 'producto'].includes(gana) ? umbral : Math.max(1, Math.min(umbral, Math.floor(90 / dias)));
+  $('#t-dato').textContent = `La versión para negocio pequeño de «${nombre}»: ${u} sellos, uno por visita, y al completarlos, ${premio}. Sin cálculos ni saldos, y en el celular de tu cliente.`;
+  $('#t-chip').textContent = `${nombre} · ${u} sellos · ${premio}`;
+  trans.hidden = false;
+}
+async function copiar(t: string, b: HTMLElement) {
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecciona y copia'; }
+}
+fx.addEventListener('submit', (e) => { e.preventDefault(); analizar(); res.scrollIntoView({ block: 'start' }); });
+fx.addEventListener('change', () => { if (!res.hidden) analizar(); });
+$('#t-copiar').addEventListener('click', () => copiar($('#t-chip').textContent || '', $('#t-copiar')));
+$('#r-copiar-exp').addEventListener('click', () => copiar(texto, $('#r-copiar-exp')));
+</script>

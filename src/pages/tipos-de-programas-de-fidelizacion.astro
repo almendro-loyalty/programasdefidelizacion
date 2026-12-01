@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cabeza from '../components/Cabeza.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/tipos-de-programas-de-fidelizacion/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Tipos de programas', path }];
+const tipos = [
+  { n: 'Por visitas (sellos)', g: 'Una marca por cada visita o compra.', c: 'Premio fijo al completar la tarjeta.', e: 'Muy poco: una regla y una forma de marcar.', p: 'Negocios de compra frecuente y ticket parecido.' },
+  { n: 'Por monto (puntos)', g: 'Unidades según lo gastado.', c: 'Descuento o catálogo de premios.', e: 'Sistema que calcule y guarde saldos.', p: 'Tickets muy distintos entre sí.' },
+  { n: 'Por producto', g: 'Una marca al comprar un producto concreto.', c: 'Ese mismo producto gratis.', e: 'Poco, pero solo mueve una línea.', p: 'Un producto estrella que se repite.' },
+  { n: 'Por niveles', g: 'Acumular compras en un periodo.', c: 'Beneficios permanentes mientras dure el nivel.', e: 'Reglas de subida y bajada, seguimiento por periodo.', p: 'Clientes con gasto alto y constante.' },
+  { n: 'De pago (membresía)', g: 'Pagar una cuota.', c: 'Beneficios desde el primer día.', e: 'Cobro recurrente y control de vigencia.', p: 'Servicios que el cliente usa muchas veces al mes.' },
+  { n: 'De saldo a favor', g: 'Un porcentaje de cada compra queda guardado.', c: 'El saldo se usa en compras futuras.', e: 'Registro exacto de saldos por cliente.', p: 'Comercios con muchas compras de monto variable.' },
+  { n: 'Por acciones', g: 'Recomendar, dejar una opinión, participar.', c: 'Premio por cada acción.', e: 'Verificar que la acción ocurrió.', p: 'Negocios que crecen de boca en boca.' },
+  { n: 'Compartido entre negocios', g: 'Compras en cualquiera de los negocios socios.', c: 'Premio en cualquiera de ellos.', e: 'Acuerdo entre negocios y reparto de costos.', p: 'Calles comerciales o mercados con negocios distintos.' },
+];
+const faq = [
+  { q: '¿Cuál es el tipo de programa de fidelización más fácil de empezar?', a: 'El de visitas con sellos: una regla, un premio y una forma de marcar. No exige calcular saldos ni administrar niveles, y el cliente lo entiende sin explicación.' },
+  { q: '¿Puedo combinar dos tipos?', a: 'Sí, pero empieza con uno. Cuando el primero funcione y lo midas, puedes sumar una segunda pieza (por ejemplo, un detalle de cumpleaños). Combinar desde el día uno vuelve la regla difícil de explicar en caja.' },
+  { q: '¿Los puntos son mejores que los sellos?', a: 'No son mejores ni peores: premian cosas distintas. Los puntos siguen al monto gastado y sirven cuando los tickets varían mucho; los sellos siguen a la visita y para un negocio pequeño suelen ser más simples de explicar y de llevar.' },
+];
+---
+<Base
+  title="Tipos de programas de fidelización: 8 modelos comparados"
+  description="Los tipos de programas de fidelización lado a lado: cómo se gana, cómo se canjea, qué le exige cada modelo al negocio y para quién conviene. Sin marcas."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <Cabeza folio="012" tab="Clasificación" h1="Los tipos de programas de fidelización, en una sola mesa" />
+  <p class="lead">Hay muchos nombres comerciales para lo mismo. Si quitas el empaque, los tipos de programas de fidelización se reducen a ocho modelos según qué premian. Aquí están todos, con lo que le exige cada uno al negocio que lo opera.</p>
+
+  <article class="prosa">
+    <h2>La tabla de los ocho modelos</h2>
+    <p>Léela por columnas. La de «qué le exige al negocio» es la que más se olvida y la que decide si un modelo es para ti.</p>
+  </article>
+  <p class="desliza">Desliza la tabla hacia la izquierda para ver las 5 columnas →</p>
+  <div class="tabla ancha" tabindex="0" role="region" aria-label="Tabla de los ocho tipos"><table>
+    <thead><tr><th>Tipo</th><th>Cómo se gana</th><th>Cómo se canjea</th><th>Qué le exige al negocio</th><th>Para quién</th></tr></thead>
+    <tbody>
+      {tipos.map((t) => <tr><td>{t.n}</td><td>{t.g}</td><td>{t.c}</td><td>{t.e}</td><td>{t.p}</td></tr>)}
+    </tbody>
+  </table></div>
+
+  <article class="prosa">
+    <h2>1. Programas por visitas</h2>
+    <p>Es el modelo más antiguo y el más fácil de entender: cada visita (o compra) suma una marca, y al completar cierto número el cliente recibe un premio fijo. La tarjeta de sellos es su forma clásica.</p>
+    <p><b>Lo que hace bien:</b> premia exactamente lo que un negocio de barrio necesita, que el cliente vuelva. El cliente sabe en todo momento cuánto lleva y cuánto le falta.</p>
+    <p><b>Lo que hay que vigilar:</b> que una persona no junte varias marcas en una sola compra grande (define si cuenta la visita o el producto) y que el umbral no quede demasiado lejos. Es también el modelo que más sufre con el papel: la tarjeta se pierde, se olvida en casa o se copia.</p>
+
+    <h2>2. Programas por monto (puntos)</h2>
+    <p>Cada compra suma unidades en proporción a lo gastado. Las unidades se cambian después por descuentos o por artículos de un catálogo.</p>
+    <p><b>Lo que hace bien:</b> trata igual a quien gasta poco muchas veces y a quien gasta mucho pocas veces. Sirve cuando los tickets son muy distintos entre sí.</p>
+    <p><b>Lo que hay que vigilar:</b> exige un sistema que calcule y guarde el saldo de cada cliente, y una regla de conversión que el cliente entienda. Si el cliente necesita una calculadora para saber cuánto vale lo que lleva, el programa pierde fuerza. Para un negocio pequeño, los sellos suelen ser más simples que los puntos.</p>
+
+    <h2>3. Programas por producto</h2>
+    <p>Una variante del modelo por visitas en la que solo cuenta un producto: por ejemplo, cada cierto número de un mismo producto, uno sin costo.</p>
+    <p><b>Lo que hace bien:</b> es clarísimo y empuja el producto que más te conviene vender.</p>
+    <p><b>Lo que hay que vigilar:</b> no mueve el resto de la carta. Si quieres que el cliente vuelva por cualquier cosa, el modelo por visitas es mejor.</p>
+
+    <h2>4. Programas por niveles</h2>
+    <p>El cliente sube de nivel cuando acumula cierta cantidad de compras en un periodo, y cada nivel trae beneficios que duran mientras se mantenga.</p>
+    <p><b>Lo que hace bien:</b> da estatus y una razón para concentrar las compras en un solo lugar.</p>
+    <p><b>Lo que hay que vigilar:</b> necesita reglas de subida, de permanencia y de bajada, y alguien que las haga cumplir. Bajar de nivel a un cliente es una conversación delicada. Para la mayoría de los negocios pequeños es demasiada maquinaria.</p>
+
+    <h2>5. Programas de pago (membresía)</h2>
+    <p>El cliente paga una cuota periódica y recibe beneficios desde el primer día: descuentos, un servicio incluido, acceso preferente.</p>
+    <p><b>Lo que hace bien:</b> asegura ingreso recurrente y crea un compromiso fuerte: quien pagó quiere aprovecharlo.</p>
+    <p><b>Lo que hay que vigilar:</b> exige cobro recurrente, control de vigencias y un beneficio que de verdad compense la cuota. Si el cliente siente que no lo aprovecha, cancela y queda molesto.</p>
+
+    <h2>6. Programas de saldo a favor</h2>
+    <p>Un porcentaje de cada compra queda guardado como saldo para la próxima.</p>
+    <p><b>Lo que hace bien:</b> el beneficio se entiende en dinero y no hay que elegir premio.</p>
+    <p><b>Lo que hay que vigilar:</b> es, en la práctica, un descuento diferido, y exige llevar saldos exactos por cliente. Antes de prometerlo, revisa con tu contador cómo se registra ese saldo en tus cuentas.</p>
+
+    <h2>7. Programas por acciones</h2>
+    <p>Premian conductas distintas a la compra: recomendar a otra persona, dejar una opinión, asistir a un evento.</p>
+    <p><b>Lo que hace bien:</b> convierte a los clientes contentos en canal de difusión.</p>
+    <p><b>Lo que hay que vigilar:</b> verificar que la acción ocurrió y no premiar opiniones condicionadas (las plataformas de reseñas suelen tener reglas sobre eso: léelas antes). Funciona mejor como complemento que como programa único.</p>
+
+    <h2>8. Programas compartidos entre negocios</h2>
+    <p>Varios negocios distintos de una misma zona aceptan la misma tarjeta: lo que compras en uno suma para todos.</p>
+    <p><b>Lo que hace bien:</b> cada negocio presenta a los otros a sus clientes.</p>
+    <p><b>Lo que hay que vigilar:</b> hay que ponerse de acuerdo en quién paga cada premio y cómo se reparten los costos. Sin ese acuerdo por escrito, el programa se rompe al primer canje caro.</p>
+
+    <h2>Cómo elegir entre los ocho</h2>
+    <p>Hazte tres preguntas, en este orden:</p>
+    <ol>
+      <li><b>¿Qué conducta quiero ver más?</b> Si es «que vuelva», visitas. Si es «que gaste más por compra», monto. Si es «que traiga a otros», acciones.</li>
+      <li><b>¿Qué puedo operar con el equipo que tengo hoy?</b> Si nadie tiene tiempo para administrar saldos o niveles, elige el modelo que se explica en una frase.</li>
+      <li><b>¿Qué premio puedo sostener?</b> Calcula su costo dividido entre las compras que exige. Si ese costo por compra es razonable frente a tu margen, adelante.</li>
+    </ol>
+    <p>Con la respuesta, sigue los <a href="/como-crear-un-programa-de-fidelizacion/">pasos para crear tu programa</a>. Si quieres ver cada modelo funcionando en un negocio de ejemplo, abre los <a href="/ejemplos-de-programas-de-fidelizacion/">ejemplos de programas de fidelización</a>. Y para entender las piezas comunes a todos, lee qué es un <a href="/programa-de-fidelizacion-de-clientes/">programa de fidelización de clientes</a>.</p>
+
+    <h2>Cómo reconocer el tipo de cualquier programa</h2>
+    <p>Cuando te encuentres un programa en la calle, no te quedes con el nombre comercial. Pregunta en caja o lee los términos y condiciones y anota tres cosas: qué tienes que hacer para avanzar, en qué unidad se cuenta y qué recibes al final. Con esas tres respuestas lo ubicas en la tabla. Si quieres el expediente completo, pásalo por la <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="tipos-de-programas-de-fidelizacion" titulo="Del tipo 1 al mostrador: visitas, en el celular" id="version-pequena">
+    <p slot="dato" class="dato">Si tu respuesta a «¿qué conducta quiero ver más?» fue «que vuelva», el modelo por visitas es el más fácil de operar. Su punto débil está en el papel.</p>
+  </Transicion>
+
+  <Sigue path={path} />
+</Base>

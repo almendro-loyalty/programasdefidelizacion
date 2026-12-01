@@ -1,0 +1,7 @@
+---
+import Sello from './Sello.astro';
+interface Props { folio: string; tab: string; h1: string }
+const { folio, tab, h1 } = Astro.props;
+---
+<div class="tab">Folio {folio} · {tab}</div>
+<div class="cabeza"><h1>{h1}</h1><Sello folio={folio} /></div>

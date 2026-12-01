@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Sello from '../components/Sello.astro';
+import { EXPEDIENTES } from '../data/site';
+---
+<Base
+  title="Programas de fidelización: ejemplos analizados"
+  description="Programas de fidelización abiertos como un expediente: tipos, ejemplos analizados pieza por pieza, cómo crear el tuyo y una ficha para analizarlos."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <div>
+      <div class="tab">Folio 000 · Índice del archivo</div>
+      <h1>Programas de fidelización, abiertos como un expediente</h1>
+      <p>Aquí no se aplauden programas: se abren. Cada uno se revisa con las mismas cuatro preguntas (cómo se gana, cómo se canjea, cómo se comunica y qué se puede copiar) para que veas cómo está armado y qué te sirve a ti.</p>
+      <a class="btn" href="/plantilla-analisis-programa-de-fidelizacion/">Abrir la ficha de radiografía</a>
+    </div>
+    <a class="ficha-mini" href="/plantilla-analisis-programa-de-fidelizacion/" aria-label="Ficha de radiografía: analiza un programa en cuatro campos">
+      <div class="hoja">
+        <h2>Ficha de radiografía</h2>
+        <div class="campo-l"><span>1. Cómo se gana</span><i></i></div>
+        <div class="campo-l"><span>2. Cómo se canjea</span><i></i></div>
+        <div class="campo-l"><span>3. Cómo se comunica</span><i></i></div>
+        <div class="campo-l"><span>4. Qué se puede copiar</span><i></i></div>
+        <span class="abre">Llenar la ficha →</span>
+        <Sello folio="015" />
+      </div>
+    </a>
+  </section>
+
+  <section aria-labelledby="cajon-h">
+    <h2 id="cajon-h">El cajón de expedientes</h2>
+    <p class="lead">Cinco carpetas, ordenadas de lo general a lo práctico. Todas se pueden leer sueltas.</p>
+    <ul class="carpetas">
+      {EXPEDIENTES.map((e) => (
+        <li><a href={e.href}><span class="f">Folio {e.folio}</span><span class="c"><b>{e.t}</b>{e.d} <i>Abrir</i></span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prosa" aria-labelledby="que-h">
+    <h2 id="que-h">Qué es un programa de fidelización (en una línea)</h2>
+    <p>Un programa de fidelización es una regla pública que le promete algo a tu cliente a cambio de volver: «haz esto varias veces y recibes aquello». Todo lo demás (la tarjeta, la app, los niveles, los correos) es la forma de llevar la cuenta y de recordárselo.</p>
+    <p>Por eso los programas de fidelización se parecen tanto entre sí cuando se les quita el empaque. Casi todos se pueden describir con cuatro campos:</p>
+    <ol>
+      <li><b>Cómo se gana:</b> por visita, por monto gastado, por producto, por nivel o por pagar una membresía.</li>
+      <li><b>Cómo se canjea:</b> un premio fijo, un descuento, un catálogo para elegir o un beneficio permanente.</li>
+      <li><b>Cómo se comunica:</b> en caja, en un cartel, en el celular del cliente, por mensajes.</li>
+      <li><b>Qué se puede copiar:</b> la parte que un negocio pequeño puede repetir sin un equipo de sistemas.</li>
+    </ol>
+    <p>Esos cuatro campos son la <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a>. Con ella están abiertos los <a href="/ejemplos-de-programas-de-fidelizacion/">siete ejemplos del archivo</a>, y es la misma que puedes usar con cualquier programa que te encuentres en la calle.</p>
+
+    <h2>Cómo trabajamos este archivo</h2>
+    <p>Los ejemplos de este sitio son <b>casos de ejemplo</b>: negocios descritos por su oficio, sin nombre ni marca, y con números que son cuentas para practicar. No reproducimos cifras de programas de empresas reales ni datos de mercado que no podamos comprobar. Cuando algo depende de un dato externo, te decimos cómo comprobarlo tú: qué preguntar en caja, qué leer en los términos y condiciones de un programa y qué anotar.</p>
+    <p>Si vienes a armar el tuyo, empieza por los <a href="/tipos-de-programas-de-fidelizacion/">tipos de programas</a>, elige uno y sigue los pasos de <a href="/como-crear-un-programa-de-fidelizacion/">cómo crear un programa de fidelización</a>. Si quieres entender primero el concepto completo, lee qué es un <a href="/programa-de-fidelizacion-de-clientes/">programa de fidelización de clientes</a> y de qué piezas está hecho.</p>
+
+    <h2>¿Por dónde empiezo?</h2>
+    <ul>
+      <li><b>Si eres mercadólogo y analizas programas:</b> usa la ficha y compara tus expedientes con la tabla de <a href="/tipos-de-programas-de-fidelizacion/">ocho modelos</a>.</li>
+      <li><b>Si tienes un negocio y quieres que tus clientes vuelvan:</b> lee los <a href="/ejemplos-de-programas-de-fidelizacion/">ejemplos</a>, quédate con el que se parece a tu oficio y pasa a los <a href="/como-crear-un-programa-de-fidelizacion/">8 pasos</a>.</li>
+      <li><b>Si ya tienes un programa y no sabes si funciona:</b> llena la ficha con tu propio programa y revisa los puntos que salgan marcados.</li>
+    </ul>
+  </section>
+
+  <Almendro campaign="home" />
+</Base>

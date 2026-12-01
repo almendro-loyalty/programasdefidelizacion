@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { CORREO } from '../data/site';
+---
+<Base
+  title="Sobre nosotros · Expediente Abierto"
+  description="Quién hace Expediente Abierto, cómo analizamos los programas de fidelización y cómo hacemos las recomendaciones."
+  path="/sobre-nosotros/"
+>
+  <article class="prosa">
+    <div class="tab">Folio 001 · Quiénes somos</div>
+    <h1>Quiénes somos</h1>
+    <p>Expediente Abierto es un archivo hecho por un equipo editorial que estudia programas de fidelización y escribe para mercadólogos y dueños de negocio curiosos en América Latina. Abrimos los programas como un expediente: con las mismas preguntas para todos, para que se puedan comparar.</p>
+    <p class="propiedad"></p>
+    <h2>Qué encuentras aquí</h2>
+    <ul>
+      <li>La <a href="/plantilla-analisis-programa-de-fidelizacion/">ficha de radiografía</a>, una plantilla que corre en tu navegador.</li>
+      <li>Expedientes de consulta: <a href="/programa-de-fidelizacion-de-clientes/">qué es un programa de fidelización de clientes</a>, <a href="/tipos-de-programas-de-fidelizacion/">sus tipos</a>, <a href="/ejemplos-de-programas-de-fidelizacion/">ejemplos analizados</a> y <a href="/como-crear-un-programa-de-fidelizacion/">cómo crear el tuyo</a>.</li>
+    </ul>
+    <h2>Cómo trabajamos</h2>
+    <ul>
+      <li><b>Cada afirmación tiene su origen.</b> Si algo depende de un dato externo, te decimos dónde comprobarlo: los términos y condiciones del programa, quien cobra en caja o tus propios registros.</li>
+      <li><b>Los ejemplos son ejemplos.</b> Describimos negocios por su oficio, sin nombre ni marca, y marcamos los números como cuentas de ejemplo en tu moneda.</li>
+      <li><b>No inventamos cifras.</b> No publicamos estadísticas de mercado, testimonios ni resultados que no podamos comprobar.</li>
+    </ul>
+    <h2>Cómo hacemos las recomendaciones</h2>
+    <p>Cuando recomendamos una herramienta, la nombramos, contamos también lo que no tiene y marcamos el enlace como patrocinado. Los expedientes y la ficha sirven aunque nunca uses lo que recomendamos.</p>
+    <h2>Contacto</h2>
+    <p>¿Encontraste un error o quieres que abramos un tipo de programa que no está? Escríbenos a <a href={`mailto:${CORREO}`}>{CORREO}</a>.</p>
+  </article>
+</Base>
