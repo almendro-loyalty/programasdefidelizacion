@@ -2,8 +2,10 @@ export const SITE = 'https://programasdefidelizacion.com';
 export const DOMINIO = 'programasdefidelizacion.com';
 export const NOMBRE = 'Expediente Abierto';
 export const CORREO = 'hola@programasdefidelizacion.com';
-export const almendroUrl = (campaign: string) =>
-  `https://merchant.almendroapp.com/business/sign_up?utm_source=programasdefidelizacion.com&utm_medium=referral&utm_campaign=${campaign}`;
+// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia. ruta: slug de la página («home» para «/»).
+export const ruta = (path: string) => path.replace(/^\/+|\/+$/g, '') || 'home';
+export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia', path: string) =>
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=programasdefidelizacion.com&utm_medium=referral&utm_campaign=${lugar}__${ruta(path)}`;
 
 export const NAV = [
   { href: '/ejemplos-de-programas-de-fidelizacion/', label: 'Ejemplos' },

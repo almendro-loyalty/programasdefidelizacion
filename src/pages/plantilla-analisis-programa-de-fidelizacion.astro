@@ -105,7 +105,7 @@ const faq = [
     </div>
   </section>
 
-  <Transicion campaign="plantilla-analisis-programa-de-fidelizacion" titulo="Versión para negocio pequeño de este expediente" id="transicion" oculto>
+  <Transicion titulo="Versión para negocio pequeño de este expediente" id="transicion" oculto>
     <p slot="dato" class="dato" id="t-dato"></p>
     <Fragment slot="chip">
       <p class="aim">Usa estos datos en el registro:</p>
@@ -211,6 +211,7 @@ function analizar() {
   $('#t-dato').textContent = `La versión para negocio pequeño de «${nombre}»: ${u} sellos, uno por visita, y al completarlos, ${premio}. Sin cálculos ni saldos, y en el celular de tu cliente.`;
   $('#t-chip').textContent = `${nombre} · ${u} sellos · ${premio}`;
   trans.hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
 }
 async function copiar(t: string, b: HTMLElement) {
   try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecciona y copia'; }

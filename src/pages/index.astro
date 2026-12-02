@@ -11,23 +11,30 @@ import { EXPEDIENTES } from '../data/site';
   sticky
 >
   <section class="hero">
-    <div>
+    <div class="h-a">
       <div class="tab">Folio 000 · Índice del archivo</div>
-      <h1>Programas de fidelización, abiertos como un expediente</h1>
-      <p>Aquí no se aplauden programas: se abren. Cada uno se revisa con las mismas cuatro preguntas (cómo se gana, cómo se canjea, cómo se comunica y qué se puede copiar) para que veas cómo está armado y qué te sirve a ti.</p>
-      <a class="btn" href="/plantilla-analisis-programa-de-fidelizacion/">Abrir la ficha de radiografía</a>
+      <h1>Programas de fidelización: ejemplos analizados para armar el tuyo</h1>
+      <p class="frase">Revisa cómo funciona cada programa y llena tu propia ficha.</p>
+      <a class="btn btn-heroe" href="/plantilla-analisis-programa-de-fidelizacion/">Llena la ficha de tu programa</a>
     </div>
-    <a class="ficha-mini" href="/plantilla-analisis-programa-de-fidelizacion/" aria-label="Ficha de radiografía: analiza un programa en cuatro campos">
-      <div class="hoja">
-        <h2>Ficha de radiografía</h2>
-        <div class="campo-l"><span>1. Cómo se gana</span><i></i></div>
-        <div class="campo-l"><span>2. Cómo se canjea</span><i></i></div>
-        <div class="campo-l"><span>3. Cómo se comunica</span><i></i></div>
-        <div class="campo-l"><span>4. Qué se puede copiar</span><i></i></div>
-        <span class="abre">Llenar la ficha →</span>
-        <Sello folio="015" />
-      </div>
-    </a>
+    <div class="h-c">
+      <p class="pasos-l"><span><b>1</b> Elige un programa ·</span> <span><b>2</b> Responde 4 preguntas ·</span> <span><b>3</b> Descarga tu ficha</span></p>
+      <a class="ficha-mini" href="/plantilla-analisis-programa-de-fidelizacion/" aria-label="Ficha de radiografía: analiza un programa en cuatro campos">
+        <div class="hoja">
+          <h2>Ficha de radiografía</h2>
+          <span class="ejemplo">Ejemplo: Tarjeta del café</span>
+          <div class="campo-l"><span>1. Cómo se gana</span><i>10 visitas</i></div>
+          <div class="campo-l"><span>2. Cómo se canjea</span><i>1 bebida gratis</i></div>
+          <div class="campo-l"><span>3. Cómo se comunica</span><i>En caja y cartel</i></div>
+          <div class="campo-l"><span>4. Qué se puede copiar</span><i>Casi todo</i></div>
+          <span class="abre">Llenar la ficha →</span>
+          <Sello folio="015" />
+        </div>
+      </a>
+    </div>
+    <div class="h-b">
+      <p>Aquí no se aplauden programas: se abren. Cada uno se revisa con las mismas cuatro preguntas (cómo se gana, cómo se canjea, cómo se comunica y qué se puede copiar) para que veas cómo está armado y qué te sirve a ti.</p>
+    </div>
   </section>
 
   <section aria-labelledby="cajon-h">
@@ -64,5 +71,5 @@ import { EXPEDIENTES } from '../data/site';
     </ul>
   </section>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>
